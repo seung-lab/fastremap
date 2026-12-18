@@ -522,6 +522,14 @@ def is_sorted(
     """
     ...
 
+def contains(
+    arr: NDArray[Any],
+    value: Union[int,float],
+) -> bool:
+    """
+    Checks if the array contains the given scalar value.
+    """
+    ...
 
 # Cython internal pickle helpers — not part of public API
 def __reduce_cython__(self) -> tuple: ...
