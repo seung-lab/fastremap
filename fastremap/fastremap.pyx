@@ -119,6 +119,25 @@ def _minmax(cnp.ndarray[NUMBER, ndim=1] arr):
 
   return minval, maxval
 
+def contains(arr, value) -> bool:
+  """
+  Returns whether the array contains this value.
+  """
+  return _contains(_reshape(arr, (arr.size,)), value)
+
+def _contains(cnp.ndarray[NUMBER, ndim=1] arr, NUMBER value) -> bool:
+  cdef size_t i = 0
+  cdef size_t size = arr.size
+  cdef bint found = 0 # needed to avoid gil
+
+  with nogil:
+    for i in range(0, size):
+      if arr[i] == value:
+        found = 1
+        break
+
+  return (found == 1)
+
 def _match_array_orders(*arrs, order="K"):
   if len(arrs) == 0:
     return []
