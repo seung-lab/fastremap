@@ -927,6 +927,10 @@ def test_is_sorted():
   assert fastremap.is_sorted([1]) == True
   assert fastremap.is_sorted([]) == True
 
+def test_contains():
+  arr = np.random.randint(0,100, size=[100,100,100])
 
+  for elem in [0,1,50,500]:
+    assert fastremap.contains(arr, elem) == (arr == elem).any()
 
 
